@@ -61,10 +61,10 @@ They are not needed to load the released checkpoints.
 
 ```bash
 pip install -U huggingface_hub    # provides the `hf` command
-hf download ZhiyuanZhangZhiyuan/SeeingTouch --repo-type dataset --local-dir data   # 600 episodes, 19 GB
+hf download ZhiyuanZhangZhiyuan/SeeingTouch --repo-type dataset --local-dir data   # 600 episodes, 20 GB
 hf download ZhiyuanZhangZhiyuan/SeeingTouch-Models --local-dir checkpoints        # 12 policies + 4 VAE teachers
 # one task only, e.g. Peg:  hf download ZhiyuanZhangZhiyuan/SeeingTouch --repo-type dataset --local-dir data \
-#                             --include "seeing_touch_peg_abab_100/*" "release/*"
+#                             --include "seeing_touch_peg_abab_100/*" --include "release/*"
 export SEEINGTOUCH_DATA=$PWD/data SEEINGTOUCH_CACHE=$PWD/cache SEEINGTOUCH_CHECKPOINTS=$PWD/checkpoints
 pytest -q                         # adds index/split reproduction from the raw data and golden actions for all checkpoints
 ```

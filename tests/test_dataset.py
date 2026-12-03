@@ -53,6 +53,8 @@ def test_reproduce_paper_index_and_split(task, mode, tmp_path):
     if data is None:
         pytest.skip("set SEEINGTOUCH_DATA to the dataset root")
     root = data / f"seeing_touch_{task}_abab_100"
+    if not root.is_dir():
+        pytest.skip(f"{root.name} not downloaded")
     rep = D.validate(root, task, mode, expected_blocks=5, expected_episodes_per_block=10)
     assert rep["ok"]
     D.build_index(root, task, mode, tmp_path, rep)

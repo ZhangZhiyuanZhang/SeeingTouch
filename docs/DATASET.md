@@ -2,7 +2,7 @@
 
 ## Contents
 
-**Totals:** 600 teleoperated demonstrations, 279,217 frames at 30 fps, about 19 GB.
+**Totals:** 600 teleoperated demonstrations, 279,217 frames at 30 fps, about 20 GB (19.97 GB, 18.6 GiB).
 
 **Design:**
 - 6 tasks; each task has 100 episodes, recorded as 10 alternating ABAB blocks of 10 episodes.
