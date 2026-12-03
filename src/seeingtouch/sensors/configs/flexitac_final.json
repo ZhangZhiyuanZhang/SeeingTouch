@@ -1,0 +1,677 @@
+{
+  "version": 1,
+  "name": "flexitac_to_dmtac_fitted",
+  "classification": "FITTED (unfrozen). Freeze with `calibrate_flexitac.py freeze` before any evaluation rollout.",
+  "source": {
+    "sensor": "FlexiTac / Solar 12x32 resistive tactile array",
+    "driver": "tac_sensors/flexitac/tactile_array_driver.py",
+    "wire": "0xAA 0x55 + 384 uint8, row-major 12 rows x 32 cols; 2,000,000 baud; no device timestamp/counter",
+    "units": "raw ADC-like counts 0..255 (not depth, not force); contact increases counts"
+  },
+  "baseline": {
+    "frames": 60,
+    "_note": "per-taxel median of 60 unloaded frames (flexitac_live_raw.py uses 60; the Solar driver uses 30)"
+  },
+  "polarity": {
+    "sign": 1,
+    "verified": true,
+    "_note": "fit: strong-press upper tail 50.2 vs lower tail 20.6 counts"
+  },
+  "noise": {
+    "threshold_counts": 10.0,
+    "dead_taxels": [],
+    "_note": "fit: unloaded per-frame max delta p99.5 9.00 counts (+1) over 509 held-out unloaded frames; candidate dead taxels [[0, 1], [0, 2], [0, 4], [0, 5], [0, 10], [0, 14], [0, 15], [1, 1], [1, 2], [1, 3], [1, 4], [1, 5], [1, 6], [1, 7], [1, 8], [1, 9], [1, 10], [1, 11], [1, 13], [1, 14], [1, 15], [1, 16], [2, 0], [2, 1], [2, 2], [2, 3], [2, 4], [2, 5], [2, 6], [2, 7], [2, 8], [2, 9], [2, 10], [2, 11], [2, 13], [2, 14], [2, 15], [3, 1], [3, 2], [3, 3], [3, 4], [3, 5], [3, 6], [3, 7], [3, 8], [3, 9], [3, 10], [3, 11], [3, 13], [3, 14], [3, 15], [4, 1], [4, 2], [4, 3], [4, 4], [4, 5], [4, 10], [4, 14], [4, 15], [5, 1], [5, 2], [5, 3], [5, 4], [5, 5], [5, 8], [5, 10], [5, 14], [5, 15], [6, 1], [6, 2], [6, 3], [6, 4], [6, 5], [6, 10], [6, 14], [6, 15], [7, 1], [7, 2], [7, 4], [7, 5], [7, 10], [7, 13], [7, 14], [7, 15], [8, 1], [8, 2], [8, 4], [8, 5], [8, 10], [8, 14], [8, 15], [9, 1], [9, 2], [9, 4], [9, 5], [9, 10], [9, 14], [9, 15], [10, 1], [10, 2], [10, 3], [10, 4], [10, 5], [10, 6], [10, 7], [10, 8], [10, 9], [10, 10], [10, 11], [10, 12], [10, 13], [10, 14], [10, 15], [11, 0], [11, 1], [11, 2], [11, 3], [11, 4], [11, 5], [11, 6], [11, 7], [11, 8], [11, 9], [11, 10], [11, 11], [11, 12], [11, 13], [11, 14], [11, 15], [11, 16]] (NOT masked; --mark-dead)"
+  },
+  "value": {
+    "mapping": "linear",
+    "gain": 0.03096,
+    "offset": 0.0,
+    "gamma": 1.0,
+    "clip_counts": null,
+    "verified": true,
+    "_note": "fit: strong-press (firm) frame-max p50 50.4 counts -> DM-Tac gear/vision_led contact-frame max p50 1.5600; never tuned on policy/rollout results"
+  },
+  "spatial": {
+    "active": [
+      0,
+      12,
+      19,
+      32
+    ],
+    "rot90": 0,
+    "flip_x": true,
+    "flip_y": false,
+    "place_scale": 1.0,
+    "center_x": 0.5,
+    "center_y": 0.5,
+    "interpolation": "bilinear",
+    "verified": true,
+    "_note": "ROI spatial.active=[row0,row1,col0,col1]: PROVISIONAL 13 of 32 columns (DM-Tac sensing length ~2/5 of FlexiTac), placed mid-sensor only as a starting point - its position must be set from the physical installation in flexitac_live_view.py (keys , . - = v, save w). Aspect kept (12x13 ROI -> 240x260 footprint at place_scale 1). Bilinear default (DM-Tac depth is a continuous field). Orientation/registration NOT verified (guided calibration with known press locations).",
+    "verification": {
+      "method": "manual operator confirmation on the physical LED (no landmark fit)",
+      "statement": "ROI [0,12,19,32] + horizontal mirror selected and confirmed on the physical LED (right-finger DM-Tac convention)",
+      "date": "2026-11-23 21:04:09"
+    }
+  },
+  "target": {
+    "shape": [
+      240,
+      320
+    ],
+    "dtype": "float32",
+    "deadband": 0.035,
+    "clip": [
+      0.0,
+      3.5
+    ]
+  },
+  "led_mapping": {
+    "source": "tac_sensors/dmtac/seeing_touch.py convert/packet via lerobot.seeing_touch.producer (unchanged)",
+    "depth_min": 0.0,
+    "depth_max": 0.8,
+    "colormap": "rainbow",
+    "black_threshold": 0.0,
+    "black_zero": false,
+    "flip_x": false,
+    "flip_y": false,
+    "invert": false
+  },
+  "roi_selection": {
+    "active": [
+      0,
+      12,
+      19,
+      32
+    ],
+    "date": "2026-11-23 20:52:23",
+    "source": "flexitac_live_view.py (operator-verified physical correspondence)",
+    "loaded_from": "tac_sensors/flexitac_led/flexitac_dmtac_adapter.json",
+    "loaded_roi": [
+      0,
+      12,
+      10,
+      23
+    ],
+    "calibration_invalidated": true,
+    "mock": false
+  },
+  "orientation_selection": {
+    "rot90": 0,
+    "flip_x": true,
+    "flip_y": false,
+    "date": "2026-11-23 20:52:23",
+    "mock": false,
+    "source": "flexitac_live_view.py: manual check of contact direction on the LED; NOT a landmark calibration",
+    "applied": "after the ROI crop, before placement (adapter rotflip)"
+  },
+  "selection_history": [
+    {
+      "date": "2026-11-23 20:52:23",
+      "loaded_from": "tac_sensors/flexitac_led/flexitac_dmtac_adapter_roi.json",
+      "loaded": {
+        "active": [
+          0,
+          12,
+          19,
+          32
+        ],
+        "rot90": 0,
+        "flip_x": false,
+        "flip_y": false
+      },
+      "saved": {
+        "active": [
+          0,
+          12,
+          19,
+          32
+        ],
+        "rot90": 0,
+        "flip_x": true,
+        "flip_y": false
+      },
+      "calibration_invalidated": true
+    }
+  ],
+  "provenance": {
+    "fit": {
+      "date": "2026-11-23 21:03:39",
+      "recording": "outputs/flexitac_led/value_calib/value_calibration/flexitac_raw.npz",
+      "baseline_frames": 60,
+      "unloaded_heldout": 509,
+      "strong_frames": 715,
+      "polarity_upper": 50.225006103515625,
+      "polarity_lower": 20.600000381469727,
+      "noise_frame_max_p995": 9.0,
+      "unscaled_frame_max_p50": 50.38874816894531,
+      "reference": "gear/vision_led contact max p50",
+      "reference_value": 1.5600364804267883,
+      "candidate_dead_taxels": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          14
+        ],
+        [
+          0,
+          15
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          1,
+          13
+        ],
+        [
+          1,
+          14
+        ],
+        [
+          1,
+          15
+        ],
+        [
+          1,
+          16
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          2,
+          13
+        ],
+        [
+          2,
+          14
+        ],
+        [
+          2,
+          15
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          3,
+          13
+        ],
+        [
+          3,
+          14
+        ],
+        [
+          3,
+          15
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          4,
+          14
+        ],
+        [
+          4,
+          15
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          5,
+          14
+        ],
+        [
+          5,
+          15
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          6,
+          14
+        ],
+        [
+          6,
+          15
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          7,
+          13
+        ],
+        [
+          7,
+          14
+        ],
+        [
+          7,
+          15
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          8,
+          4
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          8,
+          14
+        ],
+        [
+          8,
+          15
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          9,
+          2
+        ],
+        [
+          9,
+          4
+        ],
+        [
+          9,
+          5
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          9,
+          14
+        ],
+        [
+          9,
+          15
+        ],
+        [
+          10,
+          1
+        ],
+        [
+          10,
+          2
+        ],
+        [
+          10,
+          3
+        ],
+        [
+          10,
+          4
+        ],
+        [
+          10,
+          5
+        ],
+        [
+          10,
+          6
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          10,
+          14
+        ],
+        [
+          10,
+          15
+        ],
+        [
+          11,
+          0
+        ],
+        [
+          11,
+          1
+        ],
+        [
+          11,
+          2
+        ],
+        [
+          11,
+          3
+        ],
+        [
+          11,
+          4
+        ],
+        [
+          11,
+          5
+        ],
+        [
+          11,
+          6
+        ],
+        [
+          11,
+          7
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          11,
+          13
+        ],
+        [
+          11,
+          14
+        ],
+        [
+          11,
+          15
+        ],
+        [
+          11,
+          16
+        ]
+      ]
+    }
+  },
+  "frozen": true,
+  "frozen_date": "2026-11-23 21:04:09",
+  "frozen_note": "gear zero-shot; value calibration outputs/flexitac_led/value_calib",
+  "frozen_hash": "b1f258dac57eb62c"
+}

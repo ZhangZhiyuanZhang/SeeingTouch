@@ -1,0 +1,110 @@
+{
+  "version": 2,
+  "name": "gelsight_mini_to_dmtac_final_v1",
+  "frozen": true,
+  "frozen_date": "2026-11-22",
+  "classification": "APPROXIMATE sensor-domain adapter (one shared fixed conversion for all six frozen checkpoints; polarity verified, scale distribution-matched to a predefined DM-Tac reference, orientation identity)",
+  "depth_mode": "fixed_baseline",
+  "source": {
+    "sensor": "GelSight Mini",
+    "depth": "gsrobotics Reconstruction3D.get_depthmap: nnmini.pt normals -> Poisson DCT (Neumann), mean-centred per frame, minus 50-frame zero map",
+    "units": "height in pixel-pitch units of the 320x240 (15% border-cropped) image",
+    "network_channel_order": "BGR, exactly as demo_view3D.py feeds it (GelSightMini.update RGB -> cvtColor BGR2RGB)",
+    "shape": [
+      240,
+      320
+    ]
+  },
+  "target": {
+    "sensor": "DM-Tac SDK depth convention (all recorded Seeing Touch datasets)",
+    "shape": [
+      240,
+      320
+    ],
+    "dtype": "float32",
+    "deadband": 0.066759,
+    "clip": [
+      0.0,
+      3.5
+    ]
+  },
+  "baseline": {
+    "enabled": true,
+    "frames": 30,
+    "_note": "fixed no-contact reference D0 = mean of 30 untouched frames captured at producer start (after gsrobotics' 50-frame zeroing); never updated during a rollout"
+  },
+  "polarity": {
+    "sign": 1,
+    "verified": true,
+    "_note": "133/133 strong presses in calib_press_01: depth in the RGB-change region above background (median +1.15 GS units)"
+  },
+  "rereference": {
+    "method": "none",
+    "_note": "fixed_baseline: D_t - D0 only. The Poisson solver's per-frame zero mean (poisson_solver.py:93) is a gauge with no height information (DC term uncorrelated with contact, r=0.004) and is not removed"
+  },
+  "smoothing": {
+    "sigma_px": 0.0
+  },
+  "spatial": {
+    "crop": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rot90": 0,
+    "flip_x": false,
+    "flip_y": false,
+    "place_scale": 1.0,
+    "verified": false,
+    "_note": "identity: GelSight 240x320 (gsrobotics 15% border crop) -> DM-Tac 240x320; orientation not cross-checked against DM-Tac"
+  },
+  "magnitude": {
+    "scale": 0.238508,
+    "method": "predefined rule: GelSight strong-press frame-max p50 (fixed_baseline) -> DM-Tac plug/vision_led contact-frame max p50",
+    "verified": false,
+    "_note": "fitted once from calib_press_01; never tuned on policy performance or rollout results"
+  },
+  "led_mapping": {
+    "source": "tac_sensors/dmtac/seeing_touch.py convert/packet via lerobot.seeing_touch.producer (unchanged)",
+    "depth_min": 0.0,
+    "depth_max": 0.8,
+    "colormap": "rainbow",
+    "black_threshold": 0.0,
+    "black_zero": false,
+    "flip_x": false,
+    "flip_y": false,
+    "invert": false
+  },
+  "provenance": {
+    "recording": "outputs/gelsight_led/calib_press_01",
+    "auto_label": "noise p99 from first 20 frames; contact > 5x noise; strong = above median contact amplitude",
+    "dmtac_reference": "tac_sensors/gelsight_led/dmtac_reference_stats.json plug/vision_led contact_frames.max.p50 = 1.164150",
+    "fit": {
+      "date": "2026-11-22 11:18:40",
+      "recording": "outputs/gelsight_led/calib_press_01",
+      "polarity": {
+        "upper_tail": 4.754277229309082,
+        "lower_tail": 2.612969160079956,
+        "ratio": 1.8194922856125875,
+        "frames": 267
+      },
+      "scale": {
+        "statistic": "frame_max_p50",
+        "gs_value_unscaled": 4.880958080291748,
+        "target_value": 1.1641498804092407,
+        "frames": 133
+      },
+      "deadband": {
+        "no_contact_frames": 143,
+        "noise_quantile": 99.9,
+        "noise_level": 0.06675894558429718
+      }
+    },
+    "previous_configs": [
+      "gs_dmtac_adapter.json (placeholder)",
+      "gs_dmtac_adapter_live.json (original-mode fit, superseded)"
+    ]
+  },
+  "frozen_hash": "381652de046c1977"
+}

@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "seeingtouch"
+version = "0.1.0"
+description = "SeeingTouch: grounding touch in vision for contact-rich manipulation (research release)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [
+  { name = "Zhiyuan Zhang", email = "zhan5570@purdue.edu" },
+  { name = "Md Rakibul Islam Prince" }, { name = "Katherine Pesetski" }, { name = "Davood Soleymanzadeh" },
+  { name = "Bihao Zhang" }, { name = "Jiuzhou Lei" }, { name = "Yicong Wang" }, { name = "Parth Yadav" },
+  { name = "Adyaa Khera" }, { name = "Cyrus Chan" }, { name = "Beiwen Li" }, { name = "Xiao Liang" },
+  { name = "Minghui Zheng" }, { name = "Yu She", email = "shey@purdue.edu" },
+]
+classifiers = ["License :: OSI Approved :: Apache Software License", "Programming Language :: Python :: 3", "Topic :: Scientific/Engineering :: Artificial Intelligence"]
+# Versions used for every result in the paper (rebot environment, Python 3.12.15). Lower bounds are the tested versions.
+dependencies = [
+  "safetensors>=0.4",
+  "torch>=2.11,<2.12",
+  "torchvision>=0.26,<0.27",
+  "numpy>=2.2,<2.3",
+  "pyarrow>=26.0",
+  "av>=15.1",
+  "opencv-python-headless>=4.10",
+  "pillow>=12.3",
+]
+
+[project.urls]
+Homepage = "https://seeingtouch.github.io/"
+Repository = "https://github.com/ZhangZhiyuanZhang/SeeingTouch"
+Dataset = "https://huggingface.co/datasets/ZhiyuanZhangZhiyuan/SeeingTouch"
+Models = "https://huggingface.co/ZhiyuanZhangZhiyuan/SeeingTouch-Models"
+
+[project.optional-dependencies]
+# Robot integration: pinned upstream LeRobot commit (huggingface/lerobot, 2026-08-28). Not needed for training/evaluation.
+lerobot = ["lerobot @ git+https://github.com/huggingface/lerobot.git@4aaff99be4a1d81568c08c8f0296b41b40c99ec4"]
+led = ["pyserial>=3.5"]
+test = ["pytest>=8"]
+
+[project.scripts]
+seeingtouch = "seeingtouch.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "data: needs the released dataset (SEEINGTOUCH_DATA) - skipped otherwise",
+  "checkpoint: needs released checkpoints (SEEINGTOUCH_CHECKPOINTS) - skipped otherwise",
+  "gpu: needs CUDA",
+]
+
+[tool.setuptools.package-data]
+seeingtouch = ["sensors/configs/*.json"]

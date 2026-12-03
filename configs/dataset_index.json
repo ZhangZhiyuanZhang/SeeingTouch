@@ -1,0 +1,86 @@
+{
+ "peg/vision_led": {
+  "frames": 22937,
+  "episodes": 50,
+  "index_sha256": "c9d272eeb7a6d9c99378c00b32f9ead6be3e0330b8ae1d21c9c043f17c1ab716",
+  "n_train": 45,
+  "n_val": 5
+ },
+ "peg/vision_depth": {
+  "frames": 21307,
+  "episodes": 50,
+  "index_sha256": "bddac1799a10dd90fa2c2fac5a6f8bd0aa5cdf0d67a2c081104a555ccc06b3eb",
+  "n_train": 45,
+  "n_val": 5
+ },
+ "adapter/vision_led": {
+  "frames": 27648,
+  "episodes": 50,
+  "index_sha256": "3038edc56a0eb91746ec13b1fa1897f5b8fccb8c2c07b2024e6d271bae8dd298",
+  "n_train": 45,
+  "n_val": 5
+ },
+ "adapter/vision_depth": {
+  "frames": 24271,
+  "episodes": 50,
+  "index_sha256": "bedf51d6f11a4bb6b802018479fb650d49cc2b76a6ec84186772e4bf0e0b5750",
+  "n_train": 45,
+  "n_val": 5
+ },
+ "clip/vision_led": {
+  "frames": 21871,
+  "episodes": 50,
+  "index_sha256": "4ee0d8d305a18d909ec54bdd5acc79f4162a20c863f268557ddc6eaf1c44aa04",
+  "n_train": 45,
+  "n_val": 5
+ },
+ "clip/vision_depth": {
+  "frames": 19554,
+  "episodes": 50,
+  "index_sha256": "1286b72cdb1795ee7fc4c53fc84127a15ff0e06be43ca13afe220fc8eaf0d168",
+  "n_train": 45,
+  "n_val": 5
+ },
+ "gear/vision_led": {
+  "frames": 23446,
+  "episodes": 50,
+  "index_sha256": "9c0f0113a30341b7e4f87290d26fb1b0474f385fc8c35702e5e6783f5ddbd749",
+  "n_train": 45,
+  "n_val": 5
+ },
+ "gear/vision_depth": {
+  "frames": 21558,
+  "episodes": 50,
+  "index_sha256": "52b010a99394cea3a8e1ac755fdb1cd8b6d985958e5bfdfc2c136c27863560cf",
+  "n_train": 45,
+  "n_val": 5
+ },
+ "plug/vision_led": {
+  "frames": 22375,
+  "episodes": 50,
+  "index_sha256": "0828e31b779ad00234fa82f04a028e86f367d368a93cc302917eb0fe09e75683",
+  "n_train": 45,
+  "n_val": 5
+ },
+ "plug/vision_depth": {
+  "frames": 20832,
+  "episodes": 50,
+  "index_sha256": "9d7bee03070c5deece23ea1c7ed69aae99a773e200326d67a934f9bd997cce1d",
+  "n_train": 45,
+  "n_val": 5
+ },
+ "usb/vision_led": {
+  "frames": 27873,
+  "episodes": 50,
+  "index_sha256": "6e389e4e80ff5893338896f2f658b345d37d9b63a9c8875438fc211647e19b11",
+  "n_train": 45,
+  "n_val": 5
+ },
+ "usb/vision_depth": {
+  "frames": 25545,
+  "episodes": 50,
+  "index_sha256": "f43924ac031d619e70689c5700c1f5446f513a15eaa99e12b2b6c821ff0d16a4",
+  "n_train": 45,
+  "n_val": 5
+ }
+}
