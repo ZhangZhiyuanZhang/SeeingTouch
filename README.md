@@ -1,8 +1,8 @@
 # SeeingTouch: Grounding Touch in Vision for Contact-Rich Manipulation
 
-[Project page](https://seeingtouch.github.io/) · [Dataset](https://huggingface.co/datasets/ZhiyuanZhangZhiyuan/SeeingTouch) · [Models](https://huggingface.co/ZhiyuanZhangZhiyuan/SeeingTouch-Models) · [Supplementary video](https://drive.google.com/file/d/1YeFCCDzNoKgERpm5EkdrldR-uEc0rcor/view?usp=drive_link) · arXiv (coming soon)
+[Project page](https://seeingtouch.github.io/) · [Dataset](https://huggingface.co/datasets/ZhiyuanZhangZhiyuan/SeeingTouch) · [Models](https://huggingface.co/ZhiyuanZhangZhiyuan/SeeingTouch-Models) · [Supplementary video](https://drive.google.com/file/d/1YeFCCDzNoKgERpm5EkdrldR-uEc0rcor/view?usp=drive_link) · [arXiv](https://arxiv.org/abs/2612.06044)
 
-Zhiyuan Zhang<sup>1</sup>, Md Rakibul Islam Prince<sup>1</sup>, Katherine Pesetski<sup>1</sup>, Davood Soleymanzadeh<sup>2</sup>, Bihao Zhang<sup>2</sup>, Jiuzhou Lei<sup>2</sup>, Yicong Wang<sup>1</sup>, Parth Yadav<sup>1</sup>, Adyaa Khera<sup>1</sup>, Cyrus Chan<sup>1</sup>, Beiwen Li<sup>3</sup>, Xiao Liang<sup>2</sup>, Minghui Zheng<sup>2</sup>, Yu She<sup>1,*</sup>
+[Zhiyuan Zhang](https://zhangzhiyuanzhang.github.io/personal_website/)<sup>1</sup>, Md Rakibul Islam Prince<sup>1</sup>, Katherine Pesetski<sup>1</sup>, Davood Soleymanzadeh<sup>2</sup>, Bihao Zhang<sup>2</sup>, Jiuzhou Lei<sup>2</sup>, Yicong Wang<sup>1</sup>, Parth Yadav<sup>1</sup>, Adyaa Khera<sup>1</sup>, Cyrus Chan<sup>1</sup>, Beiwen Li<sup>3</sup>, Xiao Liang<sup>2</sup>, Minghui Zheng<sup>2</sup>, Yu She<sup>1,*</sup>
 
 <sup>1</sup>Purdue University · <sup>2</sup>Texas A&M University · <sup>3</sup>University of Georgia · <sup>*</sup>Corresponding author
 
@@ -146,16 +146,17 @@ run_episode(robot, policy, safety, allow_hardware=True, max_duration_s=60)   # r
 
 ## Citation
 
-arXiv preprint coming soon. Until then, please cite:
+Please cite the arXiv preprint:
 
 ```bibtex
 @misc{zhang2026seeingtouch,
-  title        = {{SeeingTouch}: Grounding Touch in Vision for Contact-Rich Manipulation},
-  author       = {Zhang, Zhiyuan and Prince, Md Rakibul Islam and Pesetski, Katherine and Soleymanzadeh, Davood and
-                  Zhang, Bihao and Lei, Jiuzhou and Wang, Yicong and Yadav, Parth and Khera, Adyaa and Chan, Cyrus and
-                  Li, Beiwen and Liang, Xiao and Zheng, Minghui and She, Yu},
-  year         = {2026},
-  howpublished = {\url{https://seeingtouch.github.io/}}
+  title         = {{SeeingTouch}: Grounding Touch in Vision for Contact-Rich Manipulation},
+  author        = {Zhang, Zhiyuan and Prince, Md Rakibul Islam and Pesetski, Katherine and Soleymanzadeh, Davood and Zhang, Bihao and Lei, Jiuzhou and Wang, Yicong and Yadav, Parth and Khera, Adyaa and Chan, Cyrus and Li, Beiwen and Liang, Xiao and Zheng, Minghui and She, Yu},
+  year          = {2026},
+  eprint        = {2612.06044},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2612.06044}
 }
 ```
 
